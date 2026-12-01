@@ -22,7 +22,7 @@ substitutions:
   display_humidity_delta: 5.0
   display_humidity_threshold: 60
   display_temperature_threshold: 2
-  display_hi: 2000.0 # produces "Hi"
+  display_err: -100.0 # produces "Err"
 
   # [PID]
   pwm_period: 10s
@@ -652,7 +652,8 @@ display:
       bool is_climate_off = id(climate_control1).mode == CLIMATE_MODE_OFF;
     
       if (isnan(temp)) {
-        it.print_bignum(${display_hi});
+        it.print_bignum(${display_err});
+        it.print_smallnum(1);
         it.print_sad();
         return;
       }
@@ -695,7 +696,8 @@ display:
       bool is_climate_off = id(climate_control2).mode == CLIMATE_MODE_OFF;
     
       if (isnan(temp)) {
-        it.print_bignum(${display_hi});
+        it.print_bignum(${display_err});
+        it.print_smallnum(1);
         it.print_sad();
         return;
       }
@@ -983,8 +985,8 @@ sensor:
       name: "Display 1 Temperature"
     humidity:
       name: "Display 1 Humidity"
-    battery_level:
-      name: "Display 1 Battery Level"
+    battery_voltage:
+      name: "Display 1 Battery Voltage"
     signal_strength:
       name: "Display 1 Signal"
       disabled_by_default: true
@@ -995,8 +997,8 @@ sensor:
       name: "Display 2 Temperature"
     humidity:
       name: "Display 2 Humidity"
-    battery_level:
-      name: "Display 2 Battery Level"
+    battery_voltage:
+      name: "Display 2 Battery Voltage"
     signal_strength:
       name: "Display 2 Signal"
       disabled_by_default: true
